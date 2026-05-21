@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bounty Sprint Kit - Portfolio Demo</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Portfolio Demo</p>
+          <h1>Bounty Sprint Kit</h1>
+          <p class="subhead">A local-first product concept for evaluating paid OSS bounty issues before coding.</p>
+        </div>
+        <a class="button" href="../README.md">Read case study</a>
+      </header>
+
+      <section class="panel score-panel" aria-labelledby="score-title">
+        <div>
+          <p class="eyebrow">Opportunity score</p>
+          <h2 id="score-title"><span id="scoreValue">69</span>/100</h2>
+        </div>
+        <div class="meter" aria-hidden="true">
+          <span id="scoreBar"></span>
+        </div>
+        <p id="scoreMessage" class="score-message">Demo mode: clear every safety gate before coding.</p>
+      </section>
+
+      <section class="grid">
+        <form class="panel controls" id="bountyForm">
+          <label>
+            Bounty amount
+            <div class="money-row">
+              <span>$</span>
+              <input id="amount" type="number" min="0" value="150">
+            </div>
+          </label>
+
+          <label>
+            Estimated hours
+            <input id="hours" type="number" min="0.25" step="0.25" value="4">
+          </label>
+
+          <label>
+            Claimers / active solvers
+            <input id="claimers" type="number" min="0" step="1" value="1">
+          </label>
+
+          <label>
+            Files likely touched
+            <input id="files" type="number" min="1" step="1" value="3">
+          </label>
+
+          <label>
+            Confidence
+            <input id="confidence" type="range" min="1" max="5" value="4">
+            <span id="confidenceLabel" class="range-label">Strong</span>
+          </label>
+        </form>
+
+        <section class="panel checklist" aria-labelledby="gate-title">
+          <h2 id="gate-title">Safety gates</h2>
+          <label><input type="checkbox" class="gate" checked> Payment is explicit and public</label>
+          <label><input type="checkbox" class="gate" checked> Issue is open and bounty appears active</label>
+          <label><input type="checkbox" class="gate" checked> No close active PR already solves it</label>
+          <label><input type="checkbox" class="gate" checked> Patch looks testable today</label>
+          <label><input type="checkbox" class="gate"> No private, payout, prompt, or security disclosure risk</label>
+        </section>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <h2>Decision memo</h2>
+          <button id="copyMemo" type="button">Copy</button>
+        </div>
+        <textarea id="memo" rows="9" spellcheck="false"></textarea>
+      </section>
+    </section>
+
+    <aside class="sidebar" aria-label="Template previews">
+      <h2>Preview Templates</h2>
+      <button class="template active" data-template="triage">Triage note</button>
+      <button class="template" data-template="pr">PR body</button>
+      <button class="template" data-template="queue">Queue</button>
+      <pre id="templateText"></pre>
+      <p class="demo-note">Template downloads are intentionally excluded from this public portfolio demo.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
